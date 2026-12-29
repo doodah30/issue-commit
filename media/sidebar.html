@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{source}}; script-src 'nonce-{{nonce}}';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{css}}">
+  <title>IssueCommit</title>
+</head>
+<body>
+  <header>
+    <svg width="25" height="25" viewBox="0 0 24 24" class="logo" aria-hidden="true"><path d="M2 6h5m10 0h5M12 11v6q0 2 2 2h7"/><circle cx="12" cy="6" r="4.5"/><path d="m18 16 3 3-3 3M3 14h5m-5 4h4"/></svg>
+    <h1>IssueCommit</h1><span class="badge">v0.2.0</span>
+  </header>
+  <select id="folders" aria-label="工作区文件夹" hidden></select>
+  <section id="repo">
+    <div class="line"><strong id="name">正在读取仓库…</strong><button id="refresh" class="link">刷新</button></div>
+    <div id="branchLine" class="line sub" hidden>
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="2"/><circle cx="4" cy="13" r="2"/><circle cx="12" cy="3" r="2"/><path d="M4 5v6m8-6c0 5-8 1-8 6"/></svg>
+      <span id="branch"></span>
+    </div>
+    <div id="error" role="status" hidden></div>
+    <button id="open" class="secondary" hidden>打开文件夹</button>
+    <div id="changes" hidden>
+      <div class="line"><h2>已暂存</h2><span id="count"></span><button id="toggle" class="link" aria-expanded="false" aria-controls="preview">查看 Diff</button></div>
+      <div id="files"></div>
+      <div id="preview" hidden><div id="limit" hidden>仅显示部分差异</div><pre id="diff" tabindex="0"></pre></div>
+    </div>
+  </section>
+  <section>
+    <div class="line"><h2>生成模式</h2><button id="configure" class="link" hidden>模型设置</button></div>
+    <div class="modes" role="group" aria-label="生成模式">
+      <button id="offline" aria-pressed="true">本地规则</button>
+      <button id="online" aria-pressed="false">AI 生成</button>
+    </div>
+    <div id="ai" hidden>
+      <div id="status" class="sub"></div>
+      <div id="config" hidden>
+        <label>服务地址 · Base URL<input id="endpoint" type="url" autocomplete="off" placeholder="https://…/v1"></label>
+        <div class="sub">自动补上 /chat/completions。更换地址会清除旧密钥。</div>
+        <label>模型 ID<input id="model" type="text" autocomplete="off" placeholder="按服务商提供的名称填写"></label>
+        <label>超时时间（秒）<input id="timeout" type="number" min="5" max="180" value="45"></label>
+        <button id="saveSettings" class="secondary">保存设置</button>
+        <div class="actions"><button class="link" id="enterKey">设置 API Key</button><button class="link" id="clearKey" hidden>清除密钥</button></div>
+        <div class="sub">密钥仅在 VS Code 密码框中输入。</div>
+      </div>
+      <div id="configInfo" role="status"></div>
+    </div>
+  </section>
+  <section>
+    <div class="line"><h2>关联 Issue</h2><small>示例数据</small></div>
+    <select id="issue" aria-label="选择示例 Issue"><option value="">不关联 Issue</option></select>
+    <div class="sub" id="description"></div>
+  </section>
+  <section>
+    <div class="settings">
+      <label>语言<select id="language"><option value="zh">中文</option><option value="en">English</option></select></label>
+      <label>格式<select id="style"><option value="conventional">Conventional</option><option value="plain">普通文本</option></select></label>
+    </div>
+    <label id="extraBox" hidden>补充要求（可选）<textarea id="extra" maxlength="500" rows="2" placeholder="例如，只写一行，不超过 50 字"></textarea></label>
+    <button id="generate" class="primary" disabled>生成提交信息</button>
+    <div class="sub hint" id="hint">依据文件状态与示例标题生成，未调用 AI</div>
+    <div id="review" hidden>
+      <div class="line"><h2>发送前核对</h2><button class="link" id="dismiss">关闭</button></div>
+      <div id="destination"></div>
+      <div id="processing"></div>
+      <pre id="payload" tabindex="0"></pre>
+      <p class="sub" id="reviewTip"></p>
+      <button id="sendAI" class="primary">确认发送并生成</button>
+    </div>
+    <div id="progress" role="status" hidden>正在等待模型响应… <button id="stopAI" class="link">取消生成</button></div>
+    <div id="aiError" role="alert" hidden></div>
+  </section>
+  <section>
+    <div class="line"><h2>提交草稿</h2><small id="length">0 字</small></div>
+    <div id="origin" class="sub"></div>
+    <textarea id="draft" rows="5" spellcheck="false" placeholder="生成后可在这里编辑，也可以直接输入…" aria-label="提交草稿"></textarea>
+    <div id="warning" role="status" hidden></div>
+    <div id="confirm" hidden>
+      <p>重新生成会替换手动编辑的内容。</p>
+      <div class="actions"><button class="secondary" id="cancel">保留草稿</button><button id="replace" class="primary">确认替换</button></div>
+    </div>
+    <button class="secondary" id="copy" disabled>复制草稿</button>
+    <div id="notice" role="status"></div>
+  </section>
+  <footer>仅生成草稿 · 不自动提交或推送</footer>
+  <script nonce="{{nonce}}" src="{{js}}"></script>
+</body>
+</html>

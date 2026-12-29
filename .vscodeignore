@@ -1,0 +1,15 @@
+.vscode/**
+.gitignore
+test/**
+scripts/**
+docs/**
+src/**
+demo-workspace/**
+.cache/**
+node_modules/**
+**/*.map
+tsconfig.json
+package-lock.json
+*.vsix
+
+media/OIP.svg

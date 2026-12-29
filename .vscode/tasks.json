@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "command": "npm",
+      "windows": { "command": "npm.cmd" },
+      "args": ["run", "prepare-demo"],
+      "label": "编译插件",
+      "problemMatcher": "$tsc"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "issue-commit",
+  "displayName": "IssueCommit · 智能提交助手",
+  "description": "预览 Git 暂存区，关联示例 Issue，使用离线规则或经确认的模型请求生成草稿。",
+  "version": "0.2.0",
+  "publisher": "issuecommit-local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "issuecommit",
+          "title": "IssueCommit",
+          "icon": "media/mark.svg"
+        }
+      ]
+    },
+    "views": {
+      "issuecommit": [
+        {
+          "id": "issuecommit.assistant",
+          "name": "提交助手",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "issuecommit.open",
+        "title": "IssueCommit: 打开提交助手"
+      },
+      {
+        "command": "issuecommit.refresh",
+        "title": "IssueCommit: 刷新暂存区",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "issuecommit.refresh",
+          "when": "view == issuecommit.assistant",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "demo": "node scripts/demo.cjs",
+    "prepare-demo": "npm run compile && npm run demo",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test test/*.test.cjs",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license --out ../output/issue-commit-0.2.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "1.90.0",
+    "typescript": "~5.9.3",
+    "@vscode/vsce": "^3.6.0"
+  }
+}

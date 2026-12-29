@@ -1,0 +1,23 @@
+[
+  {
+    "id": 12,
+    "kind": "fix",
+    "title": "修复除零异常",
+    "en": "Handle division by zero",
+    "body": "除数为 0 时计算器异常退出。希望提示用户并结束本次运算。"
+  },
+  {
+    "id": 15,
+    "kind": "feat",
+    "title": "支持小数计算",
+    "en": "Support decimal calculations",
+    "body": "输入 1.5 和 2 时，希望计算器保留小数部分。"
+  },
+  {
+    "id": 18,
+    "kind": "docs",
+    "title": "补充使用说明",
+    "en": "Document calculator usage",
+    "body": "为新用户补充编译方法、输入格式与运行示例。"
+  }
+]

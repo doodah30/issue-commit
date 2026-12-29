@@ -1,0 +1,19 @@
+node_modules/
+out/
+*.vsix
+.cache/
+demo-workspace/
+
+# 本地环境变量及敏感配置
+.env
+.env.*
+!.env.example
+
+# 日志文件
+*.log
+
+# 暂时不上传论文初稿
+docs/
+
+# 当前未使用的图片素材
+media/OIP.svg
