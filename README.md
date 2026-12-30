@@ -54,21 +54,6 @@ fix: 修复除零异常 (#12)
 
 可以直接编辑并复制草稿。示例到这里就完成了，无需实际提交。**本地规则**只根据文件状态、路径和所选示例生成文本，不调用模型。
 
-<details>
-<summary>为什么 calculator.cpp 顶部的注释没出现在 Diff 里？</summary>
-
-示例脚本先暂存除零判断，再添加带有 `NOT staged` 的注释。在扩展开发宿主的终端中运行以下命令即可对比。
-
-```sh
-git status --short
-git diff --cached
-git diff
-```
-
-`MM calculator.cpp` 表示同一文件同时有已暂存和未暂存的修改。插件读取 `git diff --cached` 中的除零判断，最后一条命令显示的注释尚未暂存。
-
-</details>
-
 ## 安装到 VS Code
 
 希望在日常项目中使用时，可以自行打包。已经有 `.vsix` 文件的用户可跳过打包命令。
